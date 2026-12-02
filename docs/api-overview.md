@@ -19,8 +19,8 @@ with the same per-workspace roles.
 Workspaces are tenants. The header must name a workspace the user is a **member** of;
 otherwise the API answers `404 Workspace '<slug>' not found`, exactly as for a workspace that
 does not exist. Roles are held **per workspace**: the same user can be `bioinformatics_lead`
-in one workspace and `lab_technician` in another. `/auth/*` routes and `GET/POST /workspaces`
-do not use the header.
+in one workspace and `lab_technician` in another. `/auth/*` routes, `GET /edition` and
+`GET/POST /workspaces` do not use the header.
 
 JSON bodies and responses use **camelCase** aliases (`sampleCode`, `rinDin`, `accessToken`, …).
 
@@ -39,6 +39,7 @@ Interactive OpenAPI UI: [`/docs`](http://localhost:8000/docs) · ReDoc: [`/redoc
 | Area | Endpoints |
 | --- | --- |
 | [Health](api/health.md) | `GET /health` |
+| [Edition](api/edition.md) | `GET /edition` (community or extended edition, no authentication) |
 | [Auth](api/auth/login.md) | login, me, logout, register, [personal access tokens](api/auth/tokens.md) |
 | [Workspaces](api/workspaces/create.md) | list mine, create, members (list, add, change role, remove) |
 | [Samples](api/samples/list.md) | list, create, import, bulk, get, update, delete |

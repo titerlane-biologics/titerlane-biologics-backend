@@ -63,6 +63,8 @@ nav:
       - Overview: api-overview.md
       - Health:
           - GET /health: api/health.md
+      - Edition:
+          - GET /edition: api/edition.md
       - Auth:
           - POST /auth/login: api/auth/login.md
           - GET /auth/me: api/auth/me.md

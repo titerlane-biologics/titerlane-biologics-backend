@@ -176,6 +176,32 @@
         "title": "Body_import_samples_csv",
         "type": "object"
       },
+      "EditionRead": {
+        "properties": {
+          "edition": {
+            "description": "'community' for the open-source server alone, else the extension's edition",
+            "examples": [
+              "community"
+            ],
+            "title": "Edition",
+            "type": "string"
+          },
+          "features": {
+            "description": "Identifiers of the features that installed extensions provide",
+            "items": {
+              "type": "string"
+            },
+            "title": "Features",
+            "type": "array"
+          }
+        },
+        "required": [
+          "edition",
+          "features"
+        ],
+        "title": "EditionRead",
+        "type": "object"
+      },
       "FastqRead": {
         "properties": {
           "computedMd5": {
@@ -2868,6 +2894,28 @@
         "summary": "Revoke Api Token",
         "tags": [
           "auth"
+        ]
+      }
+    },
+    "/api/v1/edition": {
+      "get": {
+        "description": "Edition of this server and the features its extensions provide. No authentication.",
+        "operationId": "get_edition",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditionRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Edition",
+        "tags": [
+          "edition"
         ]
       }
     },

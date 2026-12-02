@@ -147,3 +147,11 @@ def test_login_uses_password_then_bearer(server: FakeServer) -> None:
 def test_health_is_unversioned(client: Client, server: FakeServer) -> None:
     server.on("GET", "/health", ok({"status": "ok"}))
     assert client.health() == {"status": "ok"}
+
+
+def test_edition_is_parsed(client: Client, server: FakeServer) -> None:
+    server.on("GET", "/api/v1/edition", ok({"edition": "community", "features": []}))
+    edition = client.edition()
+    assert edition.edition == "community"
+    assert edition.features == []
+    assert "X-Titerlane-Workspace" not in server.last("GET", "/api/v1/edition").headers

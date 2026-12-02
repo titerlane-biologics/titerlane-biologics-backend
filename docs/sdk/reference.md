@@ -12,6 +12,7 @@ client's workspace: **any** means any member (`lab_technician` or `bioinformatic
 | `Client.login(email, password, *, base_url=None, workspace=None, ...)` | Password login (one-hour session) |
 | `client.with_workspace(slug)` | Client for another workspace, same connection and credentials |
 | `client.health()` | Server liveness (`dict`), no credentials needed |
+| `client.edition()` | Server edition and extension features (`Edition`), no credentials needed |
 | `client.base_url`, `client.workspace` | Current settings |
 | `client.close()` | Close connections (also on `with` exit) |
 

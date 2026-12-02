@@ -10,7 +10,7 @@ import httpx
 
 from titerlane._http import Transport
 from titerlane.errors import ConfigurationError
-from titerlane.models import Token
+from titerlane.models import Edition, Token
 from titerlane.resources import (
     Auth,
     Fastq,
@@ -130,6 +130,10 @@ class Client:
         """Server liveness. Needs no credentials."""
         data: dict[str, Any] = self._http.request("GET", "/health", tenant=False, versioned=False)
         return data
+
+    def edition(self) -> Edition:
+        """Server edition and the features its extensions provide. Needs no credentials."""
+        return Edition.model_validate(self._http.request("GET", "/edition", tenant=False))
 
     def close(self) -> None:
         self._http.close()

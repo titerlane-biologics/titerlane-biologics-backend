@@ -26,6 +26,7 @@ pytestmark = pytest.mark.skipif(not OPENAPI.exists(), reason="openapi.json not a
 
 # SDK model -> server schema. The SDK uses shorter names for responses.
 MODELS: dict[type[BaseModel], str] = {
+    models.Edition: "EditionRead",
     models.Token: "Token",
     models.User: "UserMe",
     models.MembershipSummary: "MembershipSummary",
@@ -84,6 +85,7 @@ ENUMS: dict[type[enum.Enum], str] = {
 # operationId -> the SDK entry point that calls it.
 OPERATIONS: dict[str, str] = {
     "health": "health",
+    "get_edition": "edition",
     "login": "Client.login",
     "logout": "auth.logout",
     "read_me": "auth.me",

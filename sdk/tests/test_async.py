@@ -108,7 +108,7 @@ def test_resources_mirror_the_sync_client(
     sync_client.close()
 
 
-@pytest.mark.parametrize("name", ["login", "with_workspace", "health", "close"])
+@pytest.mark.parametrize("name", ["login", "with_workspace", "health", "edition", "close"])
 def test_client_methods_mirror_the_sync_client(name: str) -> None:
     sync_params = _parameters(getattr(Client, name), annotations=False)
     assert _parameters(getattr(AsyncClient, name), annotations=False) == sync_params

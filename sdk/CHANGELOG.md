@@ -8,6 +8,9 @@ interface. Releases are tagged `sdk-vX.Y.Z`.
 
 ### Added
 
+- `Client.edition()` / `AsyncClient.edition()`: the server edition and the features its
+  extensions provide (`GET /api/v1/edition`), as an `Edition` model. Needs a server with that
+  route.
 - `AsyncClient`: the same resources and methods as `Client`, awaited, on `httpx.AsyncClient`;
   listings and log streams are async iterators. Disk work runs in worker threads.
 - `titerlane` command line, in the `cli` extra (`pip install "titerlane-biologics-sdk[cli]"`):

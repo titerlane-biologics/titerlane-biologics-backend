@@ -111,6 +111,16 @@ class RequestModel(BaseModel):
         return self.model_dump(mode="json", by_alias=True, exclude_unset=exclude_unset)
 
 
+# --- Server ------------------------------------------------------------------------------
+
+
+class Edition(ApiModel):
+    """Server edition: ``community`` for the open-source server alone."""
+
+    edition: str
+    features: list[str] = Field(default_factory=list)
+
+
 # --- Auth and users ------------------------------------------------------------------------
 
 

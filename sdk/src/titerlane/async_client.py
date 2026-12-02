@@ -11,7 +11,7 @@ import httpx
 from titerlane._http import AsyncTransport
 from titerlane.client import ENV_TOKEN, ENV_URL, ENV_WORKSPACE
 from titerlane.errors import ConfigurationError
-from titerlane.models import Token
+from titerlane.models import Edition, Token
 from titerlane.resources.aio import (
     AsyncAuth,
     AsyncFastq,
@@ -127,6 +127,10 @@ class AsyncClient:
             "GET", "/health", tenant=False, versioned=False
         )
         return data
+
+    async def edition(self) -> Edition:
+        """Server edition and the features its extensions provide. Needs no credentials."""
+        return Edition.model_validate(await self._http.request("GET", "/edition", tenant=False))
 
     async def close(self) -> None:
         await self._http.close()

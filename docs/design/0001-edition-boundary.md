@@ -111,7 +111,7 @@ checks the subscription licence.
 
 1. **Legal.** The enterprise package is distributed together with the AGPL server.
    Distributing it under proprietary terms relies on holding all rights to the server
-   (dual licensing), so it depends on the copyright and CLA work (Next steps, item 2). To
+   (dual licensing), so it depends on the copyright and CLA work (see `CONTRIBUTING.md`). To
    confirm with counsel before the first paid release.
 2. **Licence granularity**: per deployment, per workspace, per seat? This drives the claims
    of the licence file and whether features are checked per workspace.
